@@ -2,11 +2,13 @@ from flask import Flask, render_template, request
 import requests
 import sqlite3
 from datetime import datetime
+import os
+from dotenv import load_dotenv
 
 app = Flask(__name__)
 
-# Replace with your real OpenWeather API key
-API_KEY = "e80fe92e99d8bb30cb558b7c1f34bc7a"  
+load_dotenv()
+API_KEY = os.getenv("OPENWEATHER_API_KEY") 
 
 # === Weather Fetching Function ===
 def get_weather(city):
